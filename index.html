@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de Entrenamientos — 1RM por sesión (v11g-rm3)</title>
+  <link rel="stylesheet" href="styles.css" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="main.js"></script>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Panel analítico (v11g-rm3)</h1>
+    <p class="hint">Selector de ejercicios <strong>agrupado y coloreado</strong>. Línea amarilla = <strong>1RM
+        estimado</strong> (Epley), con hover fácil (hit radius ampliado).</p>
+    <div class="controls">
+      <label for="csvFile">CSV:</label>
+      <input id="csvFile" type="file" accept=".csv" />
+      <label for="startDate">Desde:</label>
+      <input id="startDate" type="date" value="2025-08-25" />
+      <label for="exercise">Ejercicio:</label>
+      <select id="exercise" disabled>
+        <option value="">— Carga un CSV —</option>
+      </select>
+    </div>
+    <div class="legend">
+      <span class="dot" style="background:#3b82f6"></span> Azul
+      <span class="dot" style="background:#ef4444"></span> Rojo
+      <span class="dot" style="background:#ec4899"></span> Rosa
+    </div>
+    <div id="error" class="error"></div>
+    <div class="meta" id="meta">Estado: sin CSV cargado.</div>
+    <div style="margin-top:16px;">
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+</body>
+
+</html>
